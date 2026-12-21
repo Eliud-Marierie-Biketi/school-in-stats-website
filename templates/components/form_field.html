@@ -1,0 +1,7 @@
+{# Accessible form field: label, optional hint, control and error slot the JS can fill. #}
+<div class="field{% if field.errors %} field--error{% endif %}" data-field="{{ field.name }}">
+  <label for="{{ field.id_for_label }}">{{ label }}{% if field.field.required %} <span class="field__req" aria-hidden="true">*</span>{% else %} <span class="field__opt">(optional)</span>{% endif %}</label>
+  {% if hint %}<p class="field__hint" id="{{ field.id_for_label }}-hint">{{ hint }}</p>{% endif %}
+  {{ field }}
+  <p class="field__error" id="{{ field.id_for_label }}-error" {% if not field.errors %}hidden{% endif %}>{% for e in field.errors %}{{ e }} {% endfor %}</p>
+</div>

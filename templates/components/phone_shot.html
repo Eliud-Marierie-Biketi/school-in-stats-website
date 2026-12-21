@@ -1,0 +1,4 @@
+{# A real app screenshot in a phone frame. Args: src (static path), alt, eager (bool), class. #}
+{% load static %}<figure class="phone phone--shot{% if class %} {{ class }}{% endif %}">
+  <img src="{% static src %}" alt="{{ alt }}" width="720" height="1540" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+</figure>

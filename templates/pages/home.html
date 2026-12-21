@@ -1,0 +1,458 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block json_ld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "School in Stats",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Android",
+  "installUrl": "{{ app_links.play_store }}",
+  "description": "{{ site.description|escapejs }}",
+  "url": "{{ site_root }}",
+  "inLanguage": ["en", "sw"],
+  "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for q, a in faq %}
+    {"@type": "Question", "name": "{{ q|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ a|escapejs }}"}}{% if not forloop.last %},{% endif %}{% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+{# ---------------------------------------------------------------- HERO #}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {% include "components/status_badge.html" %}
+      <h1 id="hero-title">Spend less time processing marks. <span class="text-brand">More time teaching.</span></h1>
+      <p class="lead hero__lead">School in Stats is a marks app for teachers. Enter each learner's marks once, and it works out totals, means, positions and CBC performance levels, then produces the mark sheets and reports you need. It works even when you're offline.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer"
+           data-track="play_store_opened" data-track-location="hero">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Get it on Google Play<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a class="btn btn--secondary btn--lg" href="#how-it-works" data-track="cta_clicked" data-track-location="hero_how">
+          See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+        </a>
+      </div>
+      <p class="hero__note">Android app · English &amp; Kiswahili · Free to download</p>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__phones">
+        {% include "components/phone_shot.html" with src="img/shots/classes.jpg" alt="School in Stats Classes screen: Grade 8 with streams, students, subjects and a Midterm 1 exam." class="phone--back" eager=True %}
+        {% include "components/phone_shot.html" with src="img/shots/home.jpg" alt="School in Stats home screen: an overview of classes, students, subjects and exams, with a Start new session button." class="phone--front" eager=True %}
+      </div>
+      <p class="sample-note">Screens from the School in Stats app</p>
+    </div>
+  </div>
+</section>
+
+{# ---------------------------------------------------------- TRUST STRIP #}
+<section class="trust-strip" aria-label="At a glance">
+  <div class="container">
+    <ul class="trust-strip__list">
+      {% for icon, label in trust_points %}
+      <li><svg class="icon" aria-hidden="true"><use href="#i-{{ icon }}"></use></svg>{{ label }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# -------------------------------------------------------------- PROBLEM #}
+<section class="section" id="problem" aria-labelledby="problem-title">
+  <div class="container">
+    <div class="problem-intro">
+      {% include "components/section_heading.html" with id="problem-title" eyebrow="The problem" title="The end-of-exam routine takes too long" lead="Most teachers already know this routine. It repeats after every exam, and most of it is arithmetic and copying numbers from one place to another." align="left" %}
+      {% include "components/photo.html" with name="teacher-chalkboard" alt="A teacher working through calculations on a chalkboard." class="photo--rounded" %}
+    </div>
+
+    <div class="workflow">
+      <ol class="workflow__steps" aria-label="The usual marks routine">
+        {% for step, automated in manual_workflow %}
+        <li class="workflow__step{% if automated %} workflow__step--auto{% endif %}">
+          <span class="workflow__num">{{ forloop.counter }}</span>
+          <span class="workflow__label">{{ step }}</span>
+          {% if automated %}<span class="workflow__tag"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Handled by the app</span>{% else %}<span class="workflow__tag workflow__tag--you">You</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="workflow__summary">
+        <p class="workflow__problem"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg> Every manual step is another chance for a slipped digit or a wrong position, and every mistake means checking everything again.</p>
+        <p class="workflow__solution"><strong>School in Stats simplifies the routine.</strong> You collect and enter the marks. The app does the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# --------------------------------------------------------- HOW IT WORKS #}
+<section class="section section--alt" id="how-it-works" aria-labelledby="how-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="how-title" eyebrow="How it works" title="From marks to reports in five steps" lead="Enter your marks and the app handles the maths." %}
+    <ol class="steps">
+      {% for icon, title, body in how_it_works %}
+      <li class="step reveal">
+        <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-{{ icon }}"></use></svg></span>
+        <span class="step__num">Step {{ forloop.counter }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ body }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# -------------------------------------------------- PRODUCT TOUR / GALLERY #}
+<section class="section" id="product" aria-labelledby="product-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="product-title" eyebrow="The product" title="A closer look at School in Stats" lead="These are real screens from the app, following the work you already do." %}
+
+    <div class="tour" data-tabs>
+      <div class="tour__tabs" role="tablist" aria-label="App screens">
+        <button class="tour__tab" role="tab" id="tab-classes" aria-controls="panel-classes" aria-selected="true">
+          <span class="tour__n">01</span><span><strong>Set up your classes</strong><small>Classes, streams, exams</small></span>
+        </button>
+        <button class="tour__tab" role="tab" id="tab-stream" aria-controls="panel-stream" aria-selected="false" tabindex="-1">
+          <span class="tour__n">02</span><span><strong>Add your learners</strong><small>Stream details</small></span>
+        </button>
+        <button class="tour__tab" role="tab" id="tab-subjects" aria-controls="panel-subjects" aria-selected="false" tabindex="-1">
+          <span class="tour__n">03</span><span><strong>Enter marks by subject</strong><small>Progress for every subject</small></span>
+        </button>
+        <button class="tour__tab" role="tab" id="tab-invite" aria-controls="panel-invite" aria-selected="false" tabindex="-1">
+          <span class="tour__n">04</span><span><strong>Invite other teachers</strong><small>Share the workload</small></span>
+        </button>
+        <button class="tour__tab" role="tab" id="tab-reports" aria-controls="panel-reports" aria-selected="false" tabindex="-1">
+          <span class="tour__n">05</span><span><strong>Generate reports</strong><small>Reports and mark sheets</small></span>
+        </button>
+      </div>
+
+      <div class="tour__panels">
+        <div class="tour__panel" role="tabpanel" id="panel-classes" aria-labelledby="tab-classes" tabindex="0">
+          <div class="tour__text">
+            <h3>Your classes, organised</h3>
+            <p>Add each class, split it into streams and add its subjects and exams. Every class shows its streams, number of students and exams at a glance.</p>
+            <p class="benefit"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> Set up once, then reuse it for every exam.</p>
+          </div>
+          <div class="tour__media">
+            <div class="tour__shot" data-preview-source data-preview-title="Set up your classes">{% include "components/phone_shot.html" with src="img/shots/classes.jpg" alt="School in Stats Classes screen: Grade 8 with 2 streams and 32 students, subjects, and a Midterm 1 exam for Term 1 2026." %}</div>
+            <button class="btn btn--ghost btn--sm" type="button" data-preview-open="panel-classes"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>View larger</button>
+          </div>
+        </div>
+        <div class="tour__panel" role="tabpanel" id="panel-stream" aria-labelledby="tab-stream" tabindex="0" hidden>
+          <div class="tour__text">
+            <h3>Learner lists that stay put</h3>
+            <p>Add learners to each stream once. Edit or remove them any time, and they carry over to every exam.</p>
+            <p class="benefit"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> No more re-typing learner lists.</p>
+          </div>
+          <div class="tour__media">
+            <div class="tour__shot" data-preview-source data-preview-title="Add your learners">{% include "components/phone_shot.html" with src="img/shots/stream.jpg" alt="Stream Details screen listing learners, each with edit and delete buttons." %}</div>
+            <button class="btn btn--ghost btn--sm" type="button" data-preview-open="panel-stream"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>View larger</button>
+          </div>
+        </div>
+        <div class="tour__panel" role="tabpanel" id="panel-subjects" aria-labelledby="tab-subjects" tabindex="0" hidden>
+          <div class="tour__text">
+            <h3>See what's filled in</h3>
+            <p>Enter marks subject by subject for each stream. Each subject shows how many learners have marks, such as 30 / 30, so you know when you're done.</p>
+            <p class="benefit"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> Works offline. Your marks are saved on your phone.</p>
+          </div>
+          <div class="tour__media">
+            <div class="tour__shot" data-preview-source data-preview-title="Enter marks by subject">{% include "components/phone_shot.html" with src="img/shots/subjects.jpg" alt="Subjects for Midterm 1 screen: each subject shows Filled 30 / 30, with buttons to generate Excel and PDF, student reports, the full class mark list, and boys-only or girls-only mark sheets." %}</div>
+            <button class="btn btn--ghost btn--sm" type="button" data-preview-open="panel-subjects"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>View larger</button>
+          </div>
+        </div>
+        <div class="tour__panel" role="tabpanel" id="panel-invite" aria-labelledby="tab-invite" tabindex="0" hidden>
+          <div class="tour__text">
+            <h3>Subject teachers fill in their own marks</h3>
+            <p>Invite a teacher to a stream by email. They can create exams and fill in marks for that stream only, with no other edits.</p>
+            <p class="benefit"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> Stop collecting mark lists on paper.</p>
+          </div>
+          <div class="tour__media">
+            <div class="tour__shot" data-preview-source data-preview-title="Invite other teachers">{% include "components/phone_shot.html" with src="img/shots/invite.jpg" alt="Invite a teacher dialog: they will be able to create exams and fill in marks for this stream only." %}</div>
+            <button class="btn btn--ghost btn--sm" type="button" data-preview-open="panel-invite"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>View larger</button>
+          </div>
+        </div>
+        <div class="tour__panel" role="tabpanel" id="panel-reports" aria-labelledby="tab-reports" tabindex="0" hidden>
+          <div class="tour__text">
+            <h3>Reports, ready to print</h3>
+            <p>Generate a junior school assessment summary report for every learner, with CBC performance levels, percentage and points, plus the full class mark sheet.</p>
+            <p class="benefit"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> PDF to print or share, or Excel.</p>
+          </div>
+          <div class="tour__media">
+            <div class="tour__shot" data-preview-source data-preview-title="Generate reports">{% include "components/phone_shot.html" with src="img/shots/report-2.jpg" alt="Student report preview: a junior school assessment summary report with marks in each performance level column, total and percentage." %}</div>
+            <button class="btn btn--ghost btn--sm" type="button" data-preview-open="panel-reports"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>View larger</button>
+          </div>
+        </div>
+      </div>
+      <p class="sample-note">Real screens from the app, shown with test data</p>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ MINI DEMO #}
+<section class="section section--alt" id="demo" aria-labelledby="demo-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="demo-title" eyebrow="Try it here" title="Type a mark. Watch the results update." lead="This is a small, simplified version of what School in Stats does. Change any mark below and the totals, means, performance levels and positions update straight away." %}
+
+    <div class="demo" data-demo>
+      <div class="demo__toolbar">
+        <p class="demo__context"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg> Grade 7 · East · Opener exam <span class="badge">Sample learners</span></p>
+        <div class="demo__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-demo-reset><svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>Reset sample marks</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-demo-clear><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Clear all</button>
+        </div>
+      </div>
+
+      <div class="demo__table-wrap" tabindex="0" role="region" aria-label="Sample marks table, scrolls sideways on small screens">
+        <table class="demo__table">
+          <caption class="sr-only">Sample marks out of 100. Totals, means, levels and positions are calculated automatically.</caption>
+          <thead>
+            <tr><th scope="col" class="demo__name">Learner</th><th scope="col">Maths</th><th scope="col">English</th><th scope="col">Kiswahili</th><th scope="col">Int. Science</th><th scope="col" class="calc">Total</th><th scope="col" class="calc">Mean</th><th scope="col" class="calc">Level</th><th scope="col" class="calc">Pos</th></tr>
+          </thead>
+          <tbody data-demo-body></tbody>
+        </table>
+        <div class="empty-state" data-demo-empty hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+          <p><strong>No marks entered yet.</strong> Type a mark in any box to see the results.</p>
+          <button class="btn btn--secondary btn--sm" type="button" data-demo-reset>Fill in sample marks</button>
+        </div>
+      </div>
+      <p class="demo__error" data-demo-error role="alert" hidden>Marks must be between 0 and 100.</p>
+
+      <div class="demo__report" aria-live="polite">
+        <div class="demo__report-head">
+          <h3>Report preview</h3>
+          <label class="demo__select">
+            <span class="sr-only">Learner to preview</span>
+            <select data-demo-student></select>
+          </label>
+        </div>
+        <div data-demo-report></div>
+      </div>
+    </div>
+
+    <noscript><p class="demo__noscript">Turn on JavaScript to try the interactive demo.</p></noscript>
+
+    <div class="inline-cta">
+      <div>
+        <h3>Ready to try it with your class?</h3>
+        <p>Download School in Stats from Google Play. Setting up classes and entering marks is free.</p>
+      </div>
+      {% include "components/get_app_button.html" with location="after_demo" %}
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------- FEATURES #}
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="features-title" eyebrow="Features" title="Everything you need to handle marks" lead="Built around the way teachers already work, with no extra admin." %}
+    <div class="feature-grid">
+      {% for icon, title, body in features %}
+        {% include "components/feature_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# -------------------------------------------------------------- REPORTS #}
+<section class="section section--alt" id="reports" aria-labelledby="reports-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="reports-title" eyebrow="Reports" title="The documents you actually need" lead="Real output from the app: a class mark sheet and a report for every learner, laid out for printing. Tap to enlarge." %}
+    <div class="reports">
+      <figure class="reports__item reports__item--wide">
+        <button class="doc-shot" type="button" data-preview-image="{% static 'img/shots/marklist.jpg' %}" data-preview-title="Class mark list" aria-label="View the class mark list larger">
+          <img src="{% static 'img/shots/marklist.jpg' %}" alt="Class mark list for Grade 8, July 2026: each learner's gender, marks and CBC performance level in nine learning areas, with total and position. Learner and school names are blurred for privacy." width="1694" height="1028" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <h3>Class mark list</h3>
+          <p>Every learner's marks with their performance level in each learning area, plus totals and positions — from a real Grade 8 class. You can also generate boys-only and girls-only versions. <span class="small">Names blurred for privacy.</span></p>
+        </figcaption>
+      </figure>
+      <figure class="reports__item">
+        <button class="doc-shot" type="button" data-preview-image="{% static 'img/shots/report-page.jpg' %}" data-preview-title="Student assessment report" aria-label="View the student assessment report larger">
+          <img src="{% static 'img/shots/report-page.jpg' %}" alt="Junior school assessment summary report for one learner: marks placed under their CBC performance level for each learning area, with total, percentage and points." width="666" height="928" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <h3>Student assessment report</h3>
+          <p>A junior school assessment summary report for every learner, with each mark under its CBC performance level, plus the total, percentage and points.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <ul class="pill-list" aria-label="What you can generate">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg>Excel and PDF</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>Student reports</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Full class mark list</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-sheet"></use></svg>Boys-only and girls-only mark sheets</li>
+    </ul>
+
+    <div class="levels">
+      <h3>CBC performance levels, built in</h3>
+      <p>Every mark out of 100 is mapped to a performance level and points, so you don't have to look them up.</p>
+      <div class="levels__scroll" tabindex="0" role="region" aria-label="CBC performance levels table">
+        <table class="levels__table">
+          <thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">Points</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            {% for code, range, points, meaning in cbc_levels %}
+            <tr><td><span class="lvl lvl--{{ code|slice:':2'|lower }}">{{ code }}</span></td><td>{{ range }}</td><td>{{ points }}</td><td>{{ meaning }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ ANALYTICS #}
+<section class="section" id="analytics" aria-labelledby="analytics-title">
+  <div class="container analytics">
+    <div class="analytics__text">
+      {% include "components/section_heading.html" with id="analytics-title" eyebrow="Performance analysis" title="Raw marks become useful information" lead="See how your class and each subject are doing, and which learners need more support. You don't need a spreadsheet." align="left" %}
+      <ul class="checklist">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Class mean and performance level</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Subject-by-subject performance</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Grade distribution across the class</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Top performers and learners needing attention</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>View one stream or the whole class, by term and year</li>
+      </ul>
+    </div>
+
+    <figure class="dash" aria-labelledby="dash-caption">
+      <figcaption id="dash-caption" class="dash__caption">Grade 7 East · Term 1 2026 <span class="badge">Demonstration values</span></figcaption>
+      <div class="dash__kpis">
+        <div class="kpi"><span class="kpi__label">Class mean</span><span class="kpi__value">67.1</span><span class="lvl lvl--me">ME1</span></div>
+        <div class="kpi"><span class="kpi__label">Highest mean</span><span class="kpi__value">87.8</span><span class="kpi__sub">Faith W.</span></div>
+        <div class="kpi"><span class="kpi__label">Lowest mean</span><span class="kpi__value">41.8</span><span class="kpi__sub">Kevin O.</span></div>
+        <div class="kpi"><span class="kpi__label">Learners</span><span class="kpi__value">6</span><span class="kpi__sub">5 subjects</span></div>
+      </div>
+      <div class="dash__charts">
+        <div class="chart">
+          <h3 class="chart__title">Subject performance <span>mean score</span></h3>
+          <ul class="hbars">
+            <li><span class="hbars__label">Kiswahili</span><span class="hbars__track"><span class="hbars__bar" style="--v:70.8"></span></span><span class="hbars__val">70.8</span></li>
+            <li><span class="hbars__label">Social Studies</span><span class="hbars__track"><span class="hbars__bar" style="--v:68"></span></span><span class="hbars__val">68.0</span></li>
+            <li><span class="hbars__label">English</span><span class="hbars__track"><span class="hbars__bar" style="--v:66.5"></span></span><span class="hbars__val">66.5</span></li>
+            <li><span class="hbars__label">Mathematics</span><span class="hbars__track"><span class="hbars__bar" style="--v:66"></span></span><span class="hbars__val">66.0</span></li>
+            <li><span class="hbars__label">Integrated Science</span><span class="hbars__track"><span class="hbars__bar" style="--v:64"></span></span><span class="hbars__val">64.0</span></li>
+          </ul>
+        </div>
+        <div class="chart">
+          <h3 class="chart__title">Grade distribution <span>number of marks</span></h3>
+          <ul class="vbars" aria-label="Grade distribution: EE1 2, EE2 9, ME1 10, ME2 7, AE1 2, AE2 0, BE1 0, BE2 0">
+            <li style="--v:2"><span class="vbars__val">2</span><span class="vbars__bar"></span><span class="vbars__label">EE1</span></li>
+            <li style="--v:9"><span class="vbars__val">9</span><span class="vbars__bar"></span><span class="vbars__label">EE2</span></li>
+            <li style="--v:10"><span class="vbars__val">10</span><span class="vbars__bar"></span><span class="vbars__label">ME1</span></li>
+            <li style="--v:7"><span class="vbars__val">7</span><span class="vbars__bar"></span><span class="vbars__label">ME2</span></li>
+            <li style="--v:2"><span class="vbars__val">2</span><span class="vbars__bar"></span><span class="vbars__label">AE1</span></li>
+            <li style="--v:0"><span class="vbars__val">0</span><span class="vbars__bar"></span><span class="vbars__label">AE2</span></li>
+            <li style="--v:0"><span class="vbars__val">0</span><span class="vbars__bar"></span><span class="vbars__label">BE1</span></li>
+            <li style="--v:0"><span class="vbars__val">0</span><span class="vbars__bar"></span><span class="vbars__label">BE2</span></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+{# -------------------------------------------------------------- OFFLINE #}
+<section class="section section--ink" id="offline" aria-labelledby="offline-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="offline-title" eyebrow="Offline-first" title="Keep working when the connection doesn't cooperate" lead="Many teachers work where the network comes and goes. School in Stats keeps your marks on your phone, so a weak signal never stops you." %}
+    <ol class="offline-flow">
+      <li class="offline-flow__step">
+        <span class="offline-flow__icon" aria-hidden="true"><svg class="icon"><use href="#i-wifi"></use></svg></span>
+        <h3>Online</h3>
+        <p>Your classes, learners and marks sync with your account.</p>
+      </li>
+      <li class="offline-flow__step offline-flow__step--off">
+        <span class="offline-flow__icon" aria-hidden="true"><svg class="icon"><use href="#i-wifi-off"></use></svg></span>
+        <h3>No connection</h3>
+        <p>Keep entering marks. Everything is saved on your phone.</p>
+      </li>
+      <li class="offline-flow__step">
+        <span class="offline-flow__icon" aria-hidden="true"><svg class="icon"><use href="#i-refresh"></use></svg></span>
+        <h3>Back online</h3>
+        <p>Your saved changes sync automatically in the background.</p>
+      </li>
+    </ol>
+    <p class="offline-note">You'll need a connection to create your account and sign in for the first time.</p>
+  </div>
+</section>
+
+{# -------------------------------------------------- TEACHERS & SCHOOLS #}
+<section class="section" id="for-schools" aria-labelledby="audience-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="audience-title" eyebrow="Who it's for" title="Made for teachers, useful for the whole school" %}
+    <div class="audience">
+      <div class="audience__card audience__card--teachers">
+        {% include "components/photo.html" with name="students-desks" alt="Secondary school students working together at their desks." class="audience__photo" sizes="(min-width: 900px) 50vw, 100vw" %}
+        <h3>For teachers</h3>
+        <p>You already have enough admin to do. School in Stats takes over the repetitive part of marks processing.</p>
+        <ul class="checklist">
+          {% for item in for_teachers %}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="audience__card">
+        {% include "components/photo.html" with name="classroom" alt="A full classroom of students in uniform, seated at their desks." class="audience__photo" sizes="(min-width: 900px) 50vw, 100vw" %}
+        <h3>For schools</h3>
+        <p>For class teachers, subject teachers, academic coordinators and administrators working on the same results.</p>
+        <dl class="school-points">
+          {% for icon, title, body in for_schools %}
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-{{ icon }}"></use></svg>{{ title }}</dt><dd>{{ body }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- TRUST #}
+<section class="section section--alt" id="data" aria-labelledby="data-title">
+  <div class="container">
+    {% include "components/section_heading.html" with id="data-title" eyebrow="Your data" title="Learner records deserve care" lead="Marks and learner details are sensitive. This is how School in Stats handles them." %}
+    <div class="feature-grid feature-grid--4">
+      {% for icon, title, body in trust %}
+        {% include "components/feature_card.html" %}
+      {% endfor %}
+    </div>
+    <p class="center-link"><a class="text-link" href="{% url 'privacy' %}">Read the Privacy Policy <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></p>
+  </div>
+</section>
+
+{# -------------------------------------------------------------- PRICING #}
+<section class="section section--alt" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="pricing">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">Flexible plans for teachers and schools</h2>
+        <p class="lead">Setting up classes, entering marks and previewing reports is free. You pay a small fee, with M-Pesa, to download a mark sheet or student reports, and the app shows the price before you pay. For a plan that covers your whole school, contact us.</p>
+      </div>
+      <div class="pricing__actions">
+        <a class="btn btn--primary" href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer" data-track="play_store_opened" data-track-location="pricing"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Get it on Google Play<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn--secondary" href="{% url 'contact' %}" data-track="cta_clicked" data-track-location="pricing_contact">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ FAQ #}
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    {% include "components/section_heading.html" with id="faq-title" eyebrow="FAQ" title="Questions teachers ask" %}
+    {% include "components/faq_list.html" with items=faq %}
+    <p class="center-link">Still have a question? <a class="text-link" href="{% url 'contact' %}">Contact us</a></p>
+  </div>
+</section>
+
+{% include "components/final_cta.html" %}
+{% endblock %}

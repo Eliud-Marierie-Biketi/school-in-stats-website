@@ -1,0 +1,5 @@
+{# Reusable release-status pill. Pass `tone="dark"` on dark backgrounds. #}
+<span class="status-badge{% if tone == 'dark' %} status-badge--dark{% endif %}">
+  <span class="status-badge__dot" aria-hidden="true"></span>
+  {{ release.label }}
+</span>

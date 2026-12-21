@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}About — School in Stats{% endblock %}
+{% block meta_description %}Why School in Stats exists: a focused marks-processing app that removes repetitive work for teachers, built around real teacher workflows starting from Kenya.{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="about-title">
+  <div class="container page-hero__split">
+    <div class="page-hero__inner">
+      <p class="eyebrow">About</p>
+      <h1 id="about-title">Less time on arithmetic. More time on learners.</h1>
+      <p class="lead">School in Stats is a focused marks app for teachers. It is not another all-in-one school management system.</p>
+    </div>
+    {% include "components/photo.html" with name="students-hall" alt="Students in white uniforms gathered in a school hall." class="photo--rounded" %}
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="story-title">
+  <div class="container container--narrow prose">
+    <h2 id="story-title">Why it exists</h2>
+    <p>After every exam, teachers do the same routine. They collect marks and enter them. Then they add up totals, work out averages and assign performance levels. They rank positions, prepare mark sheets and learner reports, and check everything again in case a number slipped.</p>
+    <p>Very little of that is teaching. It's arithmetic and copying, and it takes up evenings and weekends that should belong to teachers. It's also where mistakes creep in.</p>
+    <p>School in Stats takes over the repetitive part. Teachers enter each mark once. The app calculates totals, means, positions and CBC performance levels, shows how the class is doing, and produces the mark sheets and reports teachers need.</p>
+
+    <h2>Who it's for</h2>
+    <p>Class teachers and subject teachers first, followed by the heads of department, academic coordinators and administrators who work with the same results.</p>
+
+    <h2>Built around real workflows, starting from Kenya</h2>
+    <p>School in Stats is being built with Kenyan teachers and schools in mind. It supports CBC performance levels, printable reports, English and Kiswahili, and phones that aren't always online. The problem it solves isn't unique to Kenya. Wherever teachers process marks by hand, the same hours go into the same repetitive work.</p>
+
+    <h2>Where we are now</h2>
+    <p>School in Stats is available on Google Play for Android phones and tablets. Teachers' feedback keeps shaping it, so tell us what would make it more useful in your school.</p>
+
+    <h2>Where we're heading</h2>
+    <p>We want School in Stats to be a marks tool that teachers trust and choose to use: fast, accurate, easy to understand, and reliable wherever they work.</p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="about-next-title">
+  <div class="container container--narrow center">
+    <h2 id="about-next-title">Try it with your class</h2>
+    <p class="lead">If you process marks, School in Stats can take the arithmetic off your hands.</p>
+    {% include "components/get_app_button.html" with location="about" center=True %}
+    <p class="center-link"><a class="text-link" href="{% url 'contact' %}">Or get in touch <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></p>
+  </div>
+</section>
+{% endblock %}

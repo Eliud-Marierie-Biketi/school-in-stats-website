@@ -1,0 +1,11 @@
+<div class="faq">
+  {% for question, answer in items %}
+  <details class="faq__item" data-track-faq="{{ question }}">
+    <summary>
+      <h3>{{ question }}</h3>
+      <svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+    </summary>
+    <div class="faq__answer"><p>{{ answer }}{% if 'Privacy Policy' in answer %} <a href="{% url 'privacy' %}">Read the Privacy Policy</a>.{% endif %}</p></div>
+  </details>
+  {% endfor %}
+</div>

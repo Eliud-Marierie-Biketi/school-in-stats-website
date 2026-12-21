@@ -1,0 +1,10 @@
+{# "Get it on Google Play" button. Options: size="lg", center=True, label, location (for analytics). #}
+<div class="btn-row{% if center %} btn-row--center{% endif %}">
+  <a class="btn btn--primary{% if size == 'lg' %} btn--lg{% endif %}"
+     href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer"
+     data-track="play_store_opened" data-track-location="{{ location }}">
+    <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+    {{ label|default:"Get it on Google Play" }}
+    <span class="sr-only">(opens Google Play in a new tab)</span>
+  </a>
+</div>

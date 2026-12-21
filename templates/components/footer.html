@@ -1,0 +1,45 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        {% include "components/logo.html" %}
+        <p>A marks app for teachers: enter marks once, get results, analytics and reports. Built around real teacher workflows, starting from Kenya.</p>
+        {% include "components/status_badge.html" with tone="dark" %}
+      </div>
+      <nav class="site-footer__col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
+        <ul>
+          <li><a href="{% url 'home' %}#features">Features</a></li>
+          <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
+          <li><a href="{% url 'home' %}#reports">Reports</a></li>
+          <li><a href="{% url 'home' %}#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-labelledby="footer-app">
+        <h2 id="footer-app">Get the app</h2>
+        <ul>
+          <li><a href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer" data-track="play_store_opened" data-track-location="footer">Android, on Google Play<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-labelledby="footer-resources">
+        <h2 id="footer-resources">Help</h2>
+        <ul>
+          <li><a href="{% url 'support' %}">Support</a></li>
+          <li><a href="{% url 'home' %}#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© <span data-year>2026</span> School in Stats. All rights reserved.</p>
+      <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+    </div>
+  </div>
+</footer>

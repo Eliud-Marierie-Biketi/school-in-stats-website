@@ -1,0 +1,5 @@
+{# Responsive photo. Args: name (file stem in img/photos), alt, class, sizes. #}
+{% load static %}<img class="photo{% if class %} {{ class }}{% endif %}"
+  src="{% static 'img/photos/'|add:name|add:'.jpg' %}"
+  srcset="{% static 'img/photos/'|add:name|add:'-720.jpg' %} 720w, {% static 'img/photos/'|add:name|add:'.jpg' %} 1280w"
+  sizes="{{ sizes|default:'(min-width: 1024px) 50vw, 100vw' }}" alt="{{ alt }}" width="1280" height="853" loading="lazy" decoding="async">

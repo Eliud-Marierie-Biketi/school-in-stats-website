@@ -1,0 +1,44 @@
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    {% include "components/logo.html" %}
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="{% url 'home' %}#product">Product</a></li>
+        <li><a href="{% url 'home' %}#features">Features</a></li>
+        <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
+        <li><a href="{% url 'home' %}#for-schools">For schools</a></li>
+        <li><a href="{% url 'home' %}#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm nav-cta" href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer"
+         data-track="play_store_opened" data-track-location="navbar">
+        Get the app<span class="sr-only"> (opens Google Play in a new tab)</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <span class="sr-only">Open menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu__links">
+        <li><a href="{% url 'home' %}#product">Product</a></li>
+        <li><a href="{% url 'home' %}#features">Features</a></li>
+        <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
+        <li><a href="{% url 'home' %}#for-schools">For schools</a></li>
+        <li><a href="{% url 'home' %}#faq">FAQ</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__cta">
+      {% include "components/status_badge.html" %}
+      {% include "components/get_app_button.html" with location="mobile_menu" %}
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" data-menu-overlay hidden></div>

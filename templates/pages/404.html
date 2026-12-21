@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page not found — School in Stats{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="nf-title">
+  <div class="container page-hero__inner center">
+    <p class="eyebrow">404</p>
+    <h1 id="nf-title">We couldn't find that page</h1>
+    <p class="lead">The link may be old, or the page may have moved.</p>
+    <div class="btn-row btn-row--center">
+      <a class="btn btn--primary" href="{% url 'home' %}">Go to the homepage</a>
+      <a class="btn btn--secondary" href="{% url 'contact' %}">Contact us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
