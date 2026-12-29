@@ -341,6 +341,7 @@ body.menu-open { overflow: hidden; }
 .hero h1 { font-size: var(--fs-display); margin-bottom: var(--s-5); }
 .hero__lead { max-width: 580px; margin-bottom: var(--s-8); }
 .hero__note { margin-top: var(--s-5); font-size: var(--fs-small); color: var(--c-muted); }
+.hero__note a { white-space: nowrap; }
 .hero__visual { position: relative; display: grid; justify-items: center; }
 .hero__phones { display: grid; width: min(520px, 100%); margin-inline: auto; }
 .hero__phones > .phone { grid-area: 1 / 1; }

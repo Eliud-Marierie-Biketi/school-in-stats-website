@@ -8,8 +8,8 @@
   "@type": "SoftwareApplication",
   "name": "School in Stats",
   "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Android",
-  "installUrl": "{{ app_links.play_store }}",
+  "operatingSystem": "Android, Windows",
+  "installUrl": ["{{ app_links.play_store }}", "{{ app_links.microsoft_store }}"],
   "description": "{{ site.description|escapejs }}",
   "url": "{{ site_root }}",
   "inLanguage": ["en", "sw"],
@@ -36,16 +36,8 @@
       {% include "components/status_badge.html" %}
       <h1 id="hero-title">Spend less time processing marks. <span class="text-brand">More time teaching.</span></h1>
       <p class="lead hero__lead">School in Stats is a marks app for teachers. Enter each learner's marks once, and it works out totals, means, positions and CBC performance levels, then produces the mark sheets and reports you need. It works even when you're offline.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer"
-           data-track="play_store_opened" data-track-location="hero">
-          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Get it on Google Play<span class="sr-only"> (opens in a new tab)</span>
-        </a>
-        <a class="btn btn--secondary btn--lg" href="#how-it-works" data-track="cta_clicked" data-track-location="hero_how">
-          See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
-        </a>
-      </div>
-      <p class="hero__note">Android app · English &amp; Kiswahili · Free to download</p>
+      {% include "components/get_app_button.html" with location="hero" size="lg" %}
+      <p class="hero__note">Android and Windows · English &amp; Kiswahili · Free to download<br><a href="#how-it-works" data-track="cta_clicked" data-track-location="hero_how">See how it works</a></p>
     </div>
 
     <div class="hero__visual">
@@ -245,7 +237,7 @@
     <div class="inline-cta">
       <div>
         <h3>Ready to try it with your class?</h3>
-        <p>Download School in Stats from Google Play. Setting up classes and entering marks is free.</p>
+        <p>Download School in Stats from Google Play or the Microsoft Store. Setting up classes and entering marks is free.</p>
       </div>
       {% include "components/get_app_button.html" with location="after_demo" %}
     </div>
@@ -439,6 +431,7 @@
       </div>
       <div class="pricing__actions">
         <a class="btn btn--primary" href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer" data-track="play_store_opened" data-track-location="pricing"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Get it on Google Play<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn--secondary" href="{{ app_links.microsoft_store }}" target="_blank" rel="noopener noreferrer" data-track="microsoft_store_opened" data-track-location="pricing"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg> Get it on Microsoft Store<span class="sr-only"> (opens in a new tab)</span></a>
         <a class="btn btn--secondary" href="{% url 'contact' %}" data-track="cta_clicked" data-track-location="pricing_contact">Contact us</a>
       </div>
     </div>

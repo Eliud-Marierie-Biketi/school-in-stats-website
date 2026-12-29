@@ -1,10 +1,17 @@
-{# "Get it on Google Play" button. Options: size="lg", center=True, label, location (for analytics). #}
+{# "Get the app" buttons: Google Play (Android) and the Microsoft Store (Windows). Options: size="lg", center=True, location (for analytics). #}
 <div class="btn-row{% if center %} btn-row--center{% endif %}">
   <a class="btn btn--primary{% if size == 'lg' %} btn--lg{% endif %}"
      href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer"
      data-track="play_store_opened" data-track-location="{{ location }}">
     <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
-    {{ label|default:"Get it on Google Play" }}
+    Get it on Google Play
     <span class="sr-only">(opens Google Play in a new tab)</span>
+  </a>
+  <a class="btn btn--secondary{% if size == 'lg' %} btn--lg{% endif %}"
+     href="{{ app_links.microsoft_store }}" target="_blank" rel="noopener noreferrer"
+     data-track="microsoft_store_opened" data-track-location="{{ location }}">
+    <svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg>
+    Get it on Microsoft Store
+    <span class="sr-only">(opens the Microsoft Store in a new tab)</span>
   </a>
 </div>

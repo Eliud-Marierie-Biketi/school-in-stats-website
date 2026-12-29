@@ -13,7 +13,9 @@
     </nav>
 
     <div class="site-header__actions">
+      {# Google Play by default; site.js switches it to the Microsoft Store on Windows. #}
       <a class="btn btn--primary btn--sm nav-cta" href="{{ app_links.play_store }}" target="_blank" rel="noopener noreferrer"
+         data-windows-href="{{ app_links.microsoft_store }}"
          data-track="play_store_opened" data-track-location="navbar">
         Get the app<span class="sr-only"> (opens Google Play in a new tab)</span>
       </a>

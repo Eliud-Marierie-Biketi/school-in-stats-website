@@ -7,14 +7,16 @@ anything to FEATURES or FAQ.
 """
 
 # --- Release status -------------------------------------------------------
-# The app is public on Google Play. The status badge and every "get the app"
-# button read from here.
+# The app is public on Google Play (Android) and the Microsoft Store (Windows).
+# The status badge and every "get the app" button read from here.
 RELEASE = {
-    "label": "Available on Google Play",
+    "label": "Available for Android and Windows",
 }
 
 APP_LINKS = {
     "play_store": "https://play.google.com/store/apps/details?id=com.schoolinstat.app",
+    # No region or language in the link: the store picks the visitor's own.
+    "microsoft_store": "https://apps.microsoft.com/detail/9NZ9ZQK3G16C",
 }
 
 CONTACT_EMAIL = "eliud.marierie@gmail.com"
@@ -151,8 +153,8 @@ FAQ = [
      "Yes. A class teacher can invite subject teachers to a stream. Invited teachers can create exams "
      "and enter marks for that stream only."),
     ("Where can I get the app?",
-     "School in Stats is on Google Play, for Android phones and tablets. Search for School in Stats "
-     "in the Play Store, or use the Get it on Google Play button on this page."),
+     "School in Stats is on Google Play, for Android phones and tablets, and on the Microsoft Store, "
+     "for Windows computers. Search for School in Stats in either store, or use the buttons on this page."),
     ("How much does it cost?",
      "Setting up classes, entering marks and previewing reports is free. Downloading a mark sheet or "
      "student reports costs a small fee per document, paid with M-Pesa, and the app shows the price "

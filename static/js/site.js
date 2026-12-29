@@ -25,6 +25,18 @@
     track(name, props);
   });
 
+  /* ------------------------------------------------- Store for this device
+     Single "Get the app" links go to Google Play; on Windows computers they
+     go to the Microsoft Store instead (see data-windows-href). */
+  if (/Windows NT/.test(navigator.userAgent)) {
+    $$('[data-windows-href]').forEach(function (a) {
+      a.href = a.getAttribute('data-windows-href');
+      a.setAttribute('data-track', 'microsoft_store_opened');
+      var note = $('.sr-only', a);
+      if (note) note.textContent = ' (opens the Microsoft Store in a new tab)';
+    });
+  }
+
   /* -------------------------------------------------------------- Header */
   var header = $('[data-header]');
   function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 4); }
