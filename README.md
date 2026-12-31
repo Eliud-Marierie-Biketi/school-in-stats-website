@@ -14,6 +14,7 @@ plain HTML in `dist/`; Django is only needed to build, not to serve.
 | `templates/pages/` | One template per page: home, about, contact, privacy, support, 404 |
 | `templates/components/` | Shared pieces: navbar, footer, buttons, icons |
 | `static/` | CSS, JavaScript and images |
+| `public/` | Files served as is from the site root, e.g. the Google Search Console verification file |
 | `build.py` | Renders everything into `dist/`, plus `sitemap.xml` |
 
 ## Preview locally

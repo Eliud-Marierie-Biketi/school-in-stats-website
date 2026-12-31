@@ -126,6 +126,9 @@ def build(site_url):
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST / "static")
+    # Files served as is from the site root, such as search engine
+    # verification files.
+    shutil.copytree(ROOT / "public", DIST, dirs_exist_ok=True)
 
     common = {
         "site": content.SITE,
